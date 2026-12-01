@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LoanFlow by McOwino | Smart Digital Lending</title>
+  <meta name="description" content="Apply for a loan, track your application, view repayment schedules and manage repayments with LoanFlow by McOwino. Loan approval is subject to assessment; payment of an application fee does not guarantee approval.">
+  <meta name="keywords" content="LoanFlow, digital lending, loan application, loan management, repayments, McOwino">
+  <meta name="author" content="McOwino">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#102235">
+  <link rel="canonical" href="https://YOUR-DOMAIN.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LoanFlow by McOwino">
+  <meta property="og:title" content="LoanFlow by McOwino | Smart Digital Lending">
+  <meta property="og:description" content="Apply, track and manage loans securely. Every application is assessed independently; paying a processing fee does not guarantee approval.">
+  <meta property="og:url" content="https://YOUR-DOMAIN.example/">
+  <meta property="og:image" content="https://YOUR-DOMAIN.example/assets/loanflow-og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LoanFlow by McOwino">
+  <meta name="twitter:description" content="Smart digital lending and loan management. Approval is subject to assessment.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.example/assets/loanflow-og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">L</span><span>LoanFlow <small>by McOwino</small></span></a>
+    <nav><a href="#how">How it works</a><a href="#disclosure">Fee & approval</a><button id="logoutBtn" class="link hidden">Sign out</button></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div><p class="eyebrow">SMART DIGITAL LENDING</p><h1>Borrow with clarity.<br><em>Repay with confidence.</em></h1>
+      <p class="lead">Submit a loan application, complete the disclosed assessment process and track every update in one secure place.</p>
+      <div class="actions"><a class="btn primary" href="#portal">Get started</a><a class="btn ghost" href="#how">Explore process</a></div>
+      <p class="micro">All loans are subject to eligibility checks, affordability assessment and lender approval.</p></div>
+      <div class="hero-card"><div class="card-top"><span>APPLICATION JOURNEY</span><span class="dot"></span></div><div class="step"><b>01</b><span><strong>Apply</strong><small>Share accurate application details</small></span></div><div class="step"><b>02</b><span><strong>Assessment fee</strong><small>Pay only the disclosed fee, where lawful</small></span></div><div class="step"><b>03</b><span><strong>Review</strong><small>Lender evaluates your application</small></span></div><div class="step"><b>04</b><span><strong>Decision</strong><small>Approval or decline with status update</small></span></div></div>
+    </section>
+    <section id="portal" class="panel">
+      <div class="section-head"><div><p class="eyebrow">BORROWER PORTAL</p><h2>Your loan workspace</h2></div><span id="authState" class="pill">Not signed in</span></div>
+      <div id="authBox" class="auth-grid">
+        <form id="registerForm" class="form-card"><h3>Create account</h3><label>Full name<input name="name" required minlength="2"></label><label>Email<input name="email" type="email" required></label><label>Phone (international format)<input name="phone" required placeholder="+2547..."></label><label>Password<input name="password" type="password" required minlength="10"></label><button class="btn primary full">Create account</button></form>
+        <form id="loginForm" class="form-card"><h3>Sign in</h3><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="btn primary full">Sign in</button></form>
+      </div>
+      <div id="appBox" class="hidden">
+        <div class="stats"><div><small>Account</small><strong id="userName">—</strong></div><div><small>Application status</small><strong id="currentStatus">No application</strong></div><div><small>Loan balance</small><strong id="balance">—</strong></div></div>
+        <div class="app-grid">
+          <form id="loanForm" class="form-card"><h3>Request a loan</h3><p class="muted">Your application is assessed independently. The assessment fee is not a promise of approval.</p>
+            <label>Country<select name="country" required><option value="KE">Kenya</option><option value="UG">Uganda</option><option value="TZ">Tanzania</option><option value="GH">Ghana</option><option value="NG">Nigeria</option><option value="ZA">South Africa</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="OTHER">Other (contact lender)</option></select></label>
+            <label>Currency<select name="currency" required><option>KES</option><option>UGX</option><option>TZS</option><option>GHS</option><option>NGN</option><option>ZAR</option><option>GBP</option><option>USD</option><option>EUR</option></select></label>
+            <label>Requested amount<input name="amount" type="number" min="1" step="0.01" required></label>
+            <label>Repayment period (months)<input name="termMonths" type="number" min="1" max="60" required></label>
+            <label>Purpose<textarea name="purpose" required minlength="10"></textarea></label>
+            <label>Monthly net income<input name="monthlyIncome" type="number" min="0" step="0.01" required></label>
+            <label class="check"><input name="consent" type="checkbox" required> I confirm the information is accurate and consent to the lender assessing this application under its published privacy notice.</label>
+            <button class="btn primary full">Submit application</button>
+          </form>
+          <div class="form-card"><h3>Application & payments</h3><div id="applicationList" class="empty">Your applications will appear here.</div><div class="notice"><strong>Before paying:</strong> Review the exact amount, currency, purpose and refund policy displayed at checkout. Payment of the fee does not guarantee approval.</div></div>
+        </div>
+      </div>
+      <div id="message" class="message" role="status"></div>
+    </section>
+    <section id="how" class="three"><article><span>01</span><h3>Apply online</h3><p>Provide your details, requested amount, repayment period and affordability information.</p></article><article><span>02</span><h3>Complete assessment</h3><p>If permitted in your location, pay the disclosed application assessment fee using an available method.</p></article><article><span>03</span><h3>Receive a decision</h3><p>The lender reviews eligibility and affordability. An application may be approved or declined.</p></article></section>
+    <section id="disclosure" class="disclosure"><p class="eyebrow">IMPORTANT DISCLOSURE</p><h2>A fee is not a loan guarantee.</h2><p>The application/processing fee pays for the stated application handling and assessment service. It does not buy approval, reserve funds or guarantee disbursement. The lender may decline an application after review. The exact fee and applicable refund/cancellation policy must be shown before payment. Do not pay if the fee, lender identity or policy is unclear.</p><p>Loan availability, fees, interest, currency, privacy and consumer rights depend on the country in which you apply. Applications are accepted only where the lender is legally permitted to operate.</p></section>
+  </main>
+  <footer><span>© <span id="year"></span> LoanFlow by McOwino</span><span>Designed by McOwino</span><a href="mailto:support@yourdomain.com">Contact support</a></footer>
+</body></html>
